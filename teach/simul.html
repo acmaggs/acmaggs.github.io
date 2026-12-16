@@ -2,6 +2,7 @@
 <HTML>
 <HEAD>
 <TITLE>Enscript Output</TITLE>
+<link rel="stylesheet" href="css/modern.css"/>
 </HEAD>
 <BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#1F00FF" ALINK="#FF0000" VLINK="#9900DD">
 <A NAME="top">
@@ -21,7 +22,7 @@
 <B><FONT COLOR="#A020F0">class</FONT></B> Simul:
     <B><FONT COLOR="#BC8F8F">&quot;&quot;&quot; 
     This is the prototype of the simulation code
-    It moves the particles with at velocity, using a vector notation: numpy should be used.
+    It moves the particles at constant velocity, using a vector notation: numpy should be used.
     &quot;&quot;&quot;</FONT></B>
     <B><FONT COLOR="#A020F0">def</FONT></B> <B><FONT COLOR="#0000FF">__init__</FONT></B>(self, simul_time, sigma, L):
         np.seterr(all=<B><FONT COLOR="#BC8F8F">'ignore'</FONT></B>)  <I><FONT COLOR="#B22222"># remove errors in where statements
@@ -36,9 +37,9 @@
         first_collision_time = np.inf
         particle = np.inf
         direction = np.inf
-        <B><FONT COLOR="#A020F0">return</FONT></B> first_collision_time, particle, direction
         <I><FONT COLOR="#B22222"># calculate time of first collision, particle involved and direction
-</FONT></I>
+</FONT></I>        <B><FONT COLOR="#A020F0">return</FONT></B> first_collision_time, particle, direction
+
     <B><FONT COLOR="#A020F0">def</FONT></B> <B><FONT COLOR="#0000FF">pair_time</FONT></B>(self):
         <B><FONT COLOR="#A020F0">pass</FONT></B>
 

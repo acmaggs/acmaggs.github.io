@@ -5,7 +5,7 @@ import math
 class Simul:
     """ 
     This is the prototype of the simulation code
-    It moves the particles with at velocity, using a vector notation: numpy should be used.
+    It moves the particles at constant velocity, using a vector notation: numpy should be used.
     """
     def __init__(self, simul_time, sigma, L):
         np.seterr(all='ignore')  # remove errors in where statements
@@ -20,8 +20,8 @@ class Simul:
         first_collision_time = np.inf
         particle = np.inf
         direction = np.inf
-        return first_collision_time, particle, direction
         # calculate time of first collision, particle involved and direction
+        return first_collision_time, particle, direction
 
     def pair_time(self):
         pass

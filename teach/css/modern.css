@@ -1,0 +1,307 @@
+/* Modern styling for the exported notebooks and source listings.
+   Loaded after nbconvert's own CSS, so it overrides it. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #eef1f6;
+  --paper: #ffffff;
+  --ink: #1f2430;
+  --muted: #5b6475;
+  --accent: #2f6fde;
+  --accent-soft: #e6eefc;
+  --border: #e2e6ee;
+  --code-bg: #f6f8fb;
+  --radius: 12px;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* JupyterLab theme variables used by nbconvert's CSS */
+  --jp-content-font-family: var(--sans);
+  --jp-ui-font-family: var(--sans);
+  --jp-code-font-family: var(--mono);
+  --jp-content-font-color1: var(--ink);
+  --jp-content-link-color: var(--accent);
+  --jp-cell-editor-background: var(--code-bg);
+  --jp-cell-editor-border-color: var(--border);
+  --jp-layout-color0: var(--paper);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg) !important;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #cfe0ff; }
+
+/* ---------- Notebook pages ---------- */
+
+body.jp-Notebook {
+  padding: 3rem 1rem !important;
+}
+
+body.jp-Notebook > main {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(20, 30, 60, .05), 0 12px 40px rgba(20, 30, 60, .08);
+  padding: 3rem 3.5rem;
+  box-sizing: border-box;
+}
+
+/* Drop the "In [ ]:" gutter for a cleaner, full-width reading column */
+.jp-Notebook .jp-InputPrompt,
+.jp-Notebook .jp-OutputPrompt,
+.jp-Notebook .jp-Collapser {
+  display: none !important;
+}
+
+.jp-Notebook .jp-Cell { padding: 0 !important; }
+.jp-Notebook .jp-Cell + .jp-Cell { margin-top: .4rem; }
+
+/* Text */
+.jp-RenderedHTMLCommon {
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  padding-right: 0 !important;
+}
+
+.jp-RenderedHTMLCommon p { margin: 0 0 1em; }
+
+.jp-RenderedHTMLCommon h1,
+.jp-RenderedHTMLCommon h2,
+.jp-RenderedHTMLCommon h3,
+.jp-RenderedHTMLCommon h4 {
+  font-family: var(--sans);
+  color: #111827;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.jp-RenderedHTMLCommon h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 1.6rem 0 1rem;
+  padding-bottom: .6rem;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--accent), #8b5cf6 60%, transparent) 1;
+}
+.jp-Notebook .jp-Cell:first-child .jp-RenderedHTMLCommon h1:first-child { margin-top: 0; }
+
+.jp-RenderedHTMLCommon h2 {
+  font-size: 1.55rem;
+  font-weight: 650;
+  margin: 2.2rem 0 .8rem;
+  padding-left: .8rem;
+  border-left: 4px solid var(--accent);
+}
+
+.jp-RenderedHTMLCommon h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.8rem 0 .6rem;
+  color: #1e3a8a;
+}
+
+.jp-RenderedHTMLCommon h4 { font-size: 1.05rem; font-weight: 600; margin: 1.4rem 0 .5rem; }
+
+/* Pilcrow anchors: show only on hover */
+.jp-RenderedHTMLCommon .anchor-link {
+  opacity: 0;
+  margin-left: .4rem;
+  font-weight: 400;
+  color: var(--muted) !important;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.jp-RenderedHTMLCommon :is(h1, h2, h3, h4):hover .anchor-link { opacity: .6; }
+
+/* Links */
+.jp-RenderedHTMLCommon a {
+  color: var(--accent);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size .2s;
+}
+.jp-RenderedHTMLCommon a:hover { background-size: 100% 1.5px; }
+
+/* Inline code */
+.jp-RenderedHTMLCommon :not(pre) > code {
+  font-family: var(--mono);
+  font-size: .86em;
+  background: var(--accent-soft);
+  color: #1d4ed8;
+  padding: .12em .4em;
+  border-radius: 6px;
+}
+
+.jp-RenderedHTMLCommon strong { font-weight: 650; color: #0f172a; }
+
+.jp-RenderedHTMLCommon ul,
+.jp-RenderedHTMLCommon ol { padding-left: 1.6em; margin: 0 0 1em; }
+.jp-RenderedHTMLCommon li { margin: .25em 0; }
+.jp-RenderedHTMLCommon li::marker { color: var(--accent); }
+
+.jp-RenderedHTMLCommon blockquote {
+  margin: 1.2em 0;
+  padding: .8em 1.2em;
+  background: #f8fafc;
+  border-left: 4px solid #94a3b8;
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+}
+
+.jp-RenderedHTMLCommon hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 2rem 0;
+}
+
+.jp-RenderedHTMLCommon img {
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(20, 30, 60, .10);
+  margin: .5rem auto;
+  display: block;
+}
+
+.jp-RenderedHTMLCommon table {
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1em auto;
+  font-size: .95em;
+}
+.jp-RenderedHTMLCommon th { background: var(--accent-soft); font-weight: 600; }
+.jp-RenderedHTMLCommon th,
+.jp-RenderedHTMLCommon td { padding: .5em .9em; border: 1px solid var(--border); }
+.jp-RenderedHTMLCommon tbody tr:nth-child(even) { background: #fafbfd; }
+
+/* Code cells */
+.jp-Notebook .jp-CodeCell { margin: 1.2rem 0 !important; }
+
+.jp-Notebook .jp-InputArea-editor {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.jp-Notebook .jp-InputArea-editor .highlight,
+.jp-Notebook .jp-InputArea-editor pre {
+  background: transparent !important;
+  margin: 0;
+}
+
+.jp-Notebook .jp-InputArea-editor pre {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  padding: 1rem 1.2rem !important;
+  overflow-x: auto;
+}
+
+/* Outputs */
+.jp-Notebook .jp-OutputArea-output {
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+.jp-Notebook .jp-RenderedText pre {
+  margin: .4rem 0 0;
+  padding: .8rem 1.2rem;
+  border-left: 3px solid #cbd5e1;
+  background: #fcfcfd;
+  border-radius: 0 8px 8px 0;
+  color: #334155;
+  font-family: var(--mono);
+}
+.jp-Notebook .jp-RenderedImage img { border-radius: 8px; }
+
+/* Math */
+.MathJax_Display, mjx-container[display="true"] { margin: 1.2em 0 !important; overflow-x: auto; }
+
+/* Small screens */
+@media (max-width: 720px) {
+  body.jp-Notebook { padding: 0 !important; }
+  body.jp-Notebook > main { border-radius: 0; padding: 1.5rem 1.2rem; box-shadow: none; }
+  .jp-RenderedHTMLCommon { font-size: 16px; }
+  .jp-RenderedHTMLCommon h1 { font-size: 1.75rem; }
+  .jp-RenderedHTMLCommon h2 { font-size: 1.35rem; }
+}
+
+@media print {
+  body { background: #fff !important; }
+  body.jp-Notebook { padding: 0 !important; }
+  body.jp-Notebook > main { box-shadow: none; padding: 0; max-width: none; }
+}
+
+/* ---------- Source listings (GNU Enscript output) ---------- */
+
+body:not(.jp-Notebook) {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  line-height: 1.6;
+}
+
+body:not(.jp-Notebook) > h1,
+body:not(.jp-Notebook) a > h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 1.5rem 0 .8rem;
+}
+
+body:not(.jp-Notebook) ol {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem .8rem 2.5rem;
+  display: inline-block;
+}
+
+body:not(.jp-Notebook) a { color: var(--accent); text-decoration: none; }
+body:not(.jp-Notebook) a:hover { text-decoration: underline; }
+
+body:not(.jp-Notebook) hr { border: 0; height: 1px; background: var(--border); margin: 2rem 0; }
+
+body:not(.jp-Notebook) pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  padding: 1.5rem 1.8rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(20, 30, 60, .18);
+  overflow-x: auto;
+}
+
+/* Re-colour enscript's <font color> tags for the dark code panel */
+body:not(.jp-Notebook) pre b { font-weight: 500; }
+body:not(.jp-Notebook) pre font[color="#A020F0"] { color: #c792ea; }  /* keywords */
+body:not(.jp-Notebook) pre font[color="#0000FF"] { color: #82aaff; }  /* function names */
+body:not(.jp-Notebook) pre font[color="#BC8F8F"] { color: #c3e88d; }  /* strings */
+body:not(.jp-Notebook) pre font[color="#B22222"] { color: #7f8ea3; font-style: italic; }  /* comments */
+body:not(.jp-Notebook) pre font[color="#228B22"] { color: #ffcb6b; }  /* types */
+body:not(.jp-Notebook) pre font[color="#DA70D6"] { color: #f78c6c; }  /* builtins */
+
+body:not(.jp-Notebook) address {
+  font-style: normal;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+body:not(.jp-Notebook) a[name] { color: inherit; text-decoration: none; }
